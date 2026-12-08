@@ -83,6 +83,7 @@ module.exports = async function (eleventyConfig) {
     const items = [];
     for (const p of api.getFilteredByGlob("src/posts/*.md")) {
       if (p.data.duplicate_of) continue; // la copia dello stesso articolo non compare
+      if (p.data.house === false) continue; // articolo da linkare ma non da mostrare nella casa (es. DAU, 2019)
       items.push(house.toItem("post", p.data, cleanUrl(p.url), false, p.date, SRC_IMG));
     }
     for (const p of api.getFilteredByGlob("src/galleries/*.md")) {
