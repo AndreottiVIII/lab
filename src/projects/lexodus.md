@@ -3,7 +3,7 @@ title: "Lexodus"
 url: https://davidecaniatti.com/lexodus/
 description: "The network of borrowed words between languages, with Italian at the centre."
 lang: en
-order: 3
-featured: true
+order: 11
+featured: false
 image: /img/house-p-lexodus.jpg
 ---
