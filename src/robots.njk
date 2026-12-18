@@ -7,3 +7,6 @@ User-agent: *
 Allow: /
 
 Sitemap: {{ origin }}/sitemap.xml
+{%- if not build.lab %}
+Sitemap: https://davidecaniatti.com/painted-music/sitemap.xml
+{%- endif %}
