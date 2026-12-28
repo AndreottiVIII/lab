@@ -5,5 +5,6 @@ description: "Every baseball game starts out perfect: how many stay that way, ba
 lang: en
 order: 8
 featured: false
+seed: baseball
 image: /img/house-p-perfect.jpg
 ---

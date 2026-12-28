@@ -5,5 +5,6 @@ description: "Learn the game of Go, a few minutes a day: 35 lessons, over 2,000 
 lang: it
 order: 12
 featured: false
+seed: go
 image: /img/house-p-weiqi.jpg
 ---

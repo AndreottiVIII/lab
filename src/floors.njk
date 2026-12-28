@@ -23,7 +23,7 @@ eleventyComputed:
   </header>
   {%- if F.count %}
   <ul class="grid">
-    {%- for it in F.items %}
+    {%- for it in F.big %}
     <li class="cell">
       <a class="thumb" href="{{ it.url }}" tabindex="-1" aria-hidden="true">{% if it.image %}<img src="{{ it.image }}" alt="" sizes="(max-width: 700px) 50vw, 25vw" loading="lazy"{% if it.focus %} style="object-position:{{ it.focus }}"{% elif it.kind == 'project' %} style="object-position:0 0"{% endif %}>{% else %}<span class="blank">{{ it.tag }}</span>{% endif %}</a>
       <div class="meta">
@@ -34,6 +34,21 @@ eleventyComputed:
     </li>
     {%- endfor %}
   </ul>
+  {%- if F.seeds.length %}
+  <section class="seeds" aria-labelledby="seeds-t">
+    <div class="bh"><h2 id="seeds-t">Other small projects</h2><span class="mono">SEED TRAY · {{ F.seeds.length }}</span></div>
+    <ul style="--n:{{ F.seeds.length }}">
+      {%- for it in F.seeds %}
+      <li>
+        {% if it.image %}<img src="{{ it.image }}" alt="" sizes="(max-width: 1000px) 33vw, 140px" loading="lazy">{% endif %}
+        <h3><a href="{{ it.url }}" title="{{ it.desc }}">{{ it.title }}</a></h3>
+        <p class="mono">{{ it.seed }}{% if it.lang == 'it' %} <span class="it">IT</span>{% endif %}</p>
+      </li>
+      {%- endfor %}
+    </ul>
+    <div class="tray" aria-hidden="true"></div>
+  </section>
+  {%- endif %}
   {%- else %}
   <p class="empty">Nothing here yet.</p>
   {%- endif %}

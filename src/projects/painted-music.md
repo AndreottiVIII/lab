@@ -5,5 +5,6 @@ description: "Old masters painted sheet music into their pictures. We read the n
 lang: en
 order: 14
 featured: false
+seed: art
 image: /img/house-p-painted.jpg
 ---

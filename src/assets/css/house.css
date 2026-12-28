@@ -154,6 +154,46 @@ main { display: block; }
 .cell h2 a:hover { text-decoration: underline; text-underline-offset: 3px; text-decoration-thickness: 1px; }
 .cell .when { font-size: 11px; color: var(--mute); margin-top: 4px; }
 .cell .desc { font-size: 14px; line-height: 1.4; color: #4a4741; margin-top: 6px; }
+/* i progetti piccoli: bustine di semi in una cassetta (chi ha "seed" nel frontmatter) */
+.seeds { margin-top: 60px; --hatch: repeating-linear-gradient(135deg, var(--paper) 0 7px, #d9d6cf 7px 8px); }
+.seeds .bh { display: flex; justify-content: space-between; align-items: baseline; gap: 14px; border-top: 1.5px solid var(--ink); padding-top: 12px; }
+.seeds .bh h2 { font-weight: 500; font-size: 26px; line-height: 1.2; }
+.seeds .bh span { font-size: 12px; color: var(--mute); white-space: nowrap; }
+.seeds ul { list-style: none; display: grid; grid-template-columns: repeat(var(--n), minmax(0, 1fr)); gap: 14px; padding: 26px 26px 0; align-items: end; }
+.seeds li { position: relative; height: 216px; display: flex; flex-direction: column; background: var(--paper); border: 1px solid var(--ink); border-bottom: 0; transition: transform .2s; }
+.seeds li:nth-child(3n+2) { height: 232px; }
+.seeds li:nth-child(3n) { height: 206px; }
+.seeds li::before { content: ""; height: 11px; flex: none; background: var(--peg); border-bottom: 1px dashed var(--ink); }
+.seeds li img { width: 100%; height: 92px; flex: none; object-fit: cover; object-position: 0 0; border-bottom: 1px solid var(--ink); }
+.seeds h3 { font-weight: 500; font-size: 16px; line-height: 1.12; padding: 9px 8px 0; }
+.seeds h3 a::after { content: ""; position: absolute; inset: 0; }
+.seeds li:hover h3 a { text-decoration: underline; text-underline-offset: 3px; text-decoration-thickness: 1px; }
+.seeds li p { font-size: 10.5px; color: var(--mute); padding: 5px 8px 0; }
+.seeds .tray { position: relative; z-index: 1; height: 46px; border: 1.5px solid var(--ink); background: var(--hatch); margin-bottom: 26px; }
+.seeds .tray::after { content: ""; position: absolute; left: 60px; right: 60px; top: 100%; height: 26px; border: solid var(--ink); border-width: 0 1.5px; }
+@media (min-width: 1001px) and (hover: hover) {
+  .seeds li::after { content: ""; position: absolute; top: 100%; left: -1px; right: -1px; height: 10px; border: solid var(--ink); border-width: 0 1px; background: var(--paper); }
+  .seeds li:hover { transform: translateY(-8px); }
+}
+@media (prefers-reduced-motion: reduce) { .seeds li { transition: none; } }
+/* sotto i 1000 px: tre bustine per fila, ogni fila col suo ripiano */
+@media (max-width: 1000px) {
+  .seeds ul { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 44px 8px; padding: 18px 5px 24px; }
+  .seeds li, .seeds li:nth-child(n) { height: 196px; }
+  .seeds li::after { content: ""; position: absolute; top: 100%; left: -5px; right: -5px; height: 18px; border: solid var(--ink); border-width: 1.5px 0; background: var(--hatch); }
+  .seeds li:nth-child(3n+1)::after { border-left-width: 1.5px; }
+  .seeds li:nth-child(3n)::after, .seeds li:last-child::after { border-right-width: 1.5px; }
+  .seeds .tray { display: none; }
+}
+@media (max-width: 600px) {
+  .seeds { margin-top: 44px; }
+  .seeds .bh h2 { font-size: 21px; }
+  .seeds .bh span { font-size: 11px; }
+  .seeds li, .seeds li:nth-child(n) { height: 170px; }
+  .seeds li img { height: 70px; }
+  .seeds h3 { font-size: 14px; padding: 8px 6px 0; }
+  .seeds li p { padding: 5px 6px 0; }
+}
 .floor-page .empty { margin: 30px 0; color: var(--mute); }
 .stairs { display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; border-top: 1.5px solid var(--ink); margin-top: 48px; padding-top: 16px; font-weight: 500; }
 .stairs a { padding: 8px 0; }

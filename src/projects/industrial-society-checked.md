@@ -5,5 +5,6 @@ description: "The 151 claims of a 1995 manifesto checked one by one against data
 lang: en
 order: 14
 featured: false
+seed: a manifesto
 image: /img/house-p-industrial.jpg
 ---

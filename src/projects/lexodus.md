@@ -5,5 +5,6 @@ description: "The network of borrowed words between languages, with Italian at t
 lang: en
 order: 11
 featured: false
+seed: words
 image: /img/house-p-lexodus.jpg
 ---

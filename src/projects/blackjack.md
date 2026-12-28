@@ -5,5 +5,6 @@ description: "Good strategy doesn't make you win: it makes you lose as little as
 lang: en
 order: 13
 featured: false
+seed: cards
 image: /img/house-p-blackjack.jpg
 ---

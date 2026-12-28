@@ -5,5 +5,6 @@ description: "Four patterns searched in ANAC open data, 2019-2025: thresholds, s
 lang: it
 order: 10
 featured: false
+seed: open data
 image: /img/house-p-appalti.jpg
 ---

@@ -5,5 +5,6 @@ description: "Who really makes what Peck sells in Milan, and where. An independe
 lang: it
 order: 9
 featured: false
+seed: food
 image: /img/house-p-peck.jpg
 ---
