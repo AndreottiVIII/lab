@@ -43,6 +43,9 @@ module.exports = async function (eleventyConfig) {
   const allPosts = (api) => api.getFilteredByGlob("src/posts/*.md").sort(byDate);
   eleventyConfig.addCollection("posts", (api) => allPosts(api).filter((p) => !p.data.duplicate_of));
 
+  // traduzioni degli articoli (src/translations): hanno la loro pagina e stanno nella sitemap, non negli elenchi
+  eleventyConfig.addCollection("translations", (api) => api.getFilteredByGlob("src/translations/*.md").sort(byDate));
+
   // etichette e categorie: i nomi vengono da tutti gli articoli (nessuna pagina vecchia sparisce), gli elenchi senza la copia
   const group = (api, key) => {
     const map = new Map();

@@ -13,6 +13,9 @@ eleventyExcludeFromCollections: true
   {%- for p in collections.posts %}
   <url><loc>{{ origin }}{{ p.url | cleanUrl }}</loc><lastmod>{{ p.date | dateISO }}</lastmod></url>
   {%- endfor %}
+  {%- for p in collections.translations %}
+  <url><loc>{{ origin }}{{ p.url | cleanUrl }}</loc><lastmod>{{ p.date | dateISO }}</lastmod></url>
+  {%- endfor %}
   {%- for c in collections.categoryList %}
   <url><loc>{{ origin }}{{ c.name | categoryUrl | xmlEscape }}</loc></url>
   {%- endfor %}

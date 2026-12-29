@@ -367,6 +367,12 @@ img.broken { display: none; }
 .cart .social { justify-content: flex-start; gap: 10px; margin-top: 6px; }
 .cart .social a { width: 32px; height: 32px; padding: 5px; }
 .ttl { font-weight: 500; font-size: clamp(40px, 5vw, 68px); line-height: 1.02; margin: 6px 0 26px; letter-spacing: -.005em; overflow-wrap: break-word; }
+/* cambio lingua sotto il titolo, solo negli articoli con traduzione */
+.langs { display: flex; width: max-content; margin: -8px 0 28px; border: 1.5px solid var(--ink); font-size: 16px; line-height: 1; }
+.langs > * { padding: 11px 18px; color: var(--ink); text-decoration: none; }
+.langs > * + * { border-left: 1.5px solid var(--ink); }
+.langs [aria-current] { background: var(--ink); color: var(--paper); }
+.langs a:hover { background: var(--peg); }
 .pb { font-size: 18px; line-height: 1.62; font-weight: 400; min-width: 0; overflow-wrap: break-word; }
 .pb p { margin: 0 0 1.15em; }
 .pb a { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 3px; }

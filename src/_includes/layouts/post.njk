@@ -8,7 +8,7 @@ layout: layouts/base.njk
 {%- endif -%}
 {%- set fk = floor if floor else 'writing' -%}
 {%- set F = collections.house.byKey[fk] -%}
-{%- set me = duplicate_of if duplicate_of else (page.url | cleanUrl) -%}
+{%- set me = duplicate_of if duplicate_of else (translation if doc_lang == 'it' else (page.url | cleanUrl)) -%}{#- la traduzione usa il posto dell'originale nella stanza -#}
 {%- set sh = F | sheetIn(me) -%}
 {%- set roomName = F.room -%}
 {%- set mhFloor = fk -%}
@@ -32,6 +32,9 @@ layout: layouts/base.njk
     <article class="post h-entry">
       <div class="title mono"><span>{{ roomName | upper }} · {{ F.name | upper }}</span><span>{{ page.date | dateDots }}</span></div>
       <h1 class="ttl entry-title">{{ title }}</h1>
+      {%- if translation %}
+      <nav class="langs" aria-label="Language">{% if doc_lang == 'it' %}<a href="{{ translation }}" hreflang="en" lang="en">English</a><span aria-current="true">Italiano</span>{% else %}<span aria-current="true">English</span><a href="{{ translation }}" hreflang="it" lang="it">Italiano</a>{% endif %}</nav>
+      {%- endif %}
       <div class="ph-meta"><span><time class="dt-published" datetime="{{ page.date | dateISO }}">{{ page.date | dateMD }} {{ page.date.getUTCFullYear() }}</time>{% if author %} · {{ author | upper }}{% endif %}</span>{% if sh.i >= 0 %}<span>{{ sh.i + 1 }} / {{ sh.n }}</span>{% endif %}</div>
       <div class="pb post-body e-content">
 {{ body | safe }}

@@ -2,7 +2,7 @@
 {%- set pageUrl = canonical or (page.url | cleanUrl) -%}
 {%- set fullTitle = headTitle or ((seo_title or title) + " — " + site.name) -%}
 <!doctype html>
-<html lang="en">
+<html lang="{{ doc_lang or 'en' }}">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -17,6 +17,11 @@
 <meta http-equiv="refresh" content="0; url={{ redirect_to }}">
 {%- endif %}
 <link rel="canonical" href="{{ pageUrl | absUrl(site.url) }}">
+{%- if translation %}
+<link rel="alternate" hreflang="{{ doc_lang or 'en' }}" href="{{ pageUrl | absUrl(site.url) }}">
+<link rel="alternate" hreflang="{{ 'en' if doc_lang == 'it' else 'it' }}" href="{{ translation | absUrl(site.url) }}">
+<link rel="alternate" hreflang="x-default" href="{{ (translation if doc_lang == 'it' else pageUrl) | absUrl(site.url) }}">
+{%- endif %}
 <link rel="icon" href="/img/favicon.png">
 <link rel="alternate" type="application/rss+xml" title="{{ site.name }}" href="/post/rss.xml">
 <meta property="og:site_name" content="{{ site.name }}">
